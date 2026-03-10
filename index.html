@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechSpace – Solusi Digital Terbaik</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    /* ── NAVBAR ── */
+    .navbar-custom {
+      background: rgba(15,23,42,0.95);
+      backdrop-filter: blur(10px);
+      transition: background .3s;
+    }
+    .navbar-custom.scrolled {
+      background: #0f172a;
+      box-shadow: 0 2px 20px rgba(0,0,0,.4);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      background: linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#3b82f6 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+    #hero h1 span { color: #60a5fa; }
+
+    /* ── HELPERS ── */
+    .section-badge {
+      display: inline-block;
+      background: #eff6ff; color: #2563eb;
+      font-size: .78rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    /* ── SERVICE CARDS ── */
+    .service-card {
+      border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 32px 24px; background: #fff; height: 100%;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(37,99,235,.12);
+      border-color: #93c5fd;
+    }
+    .service-icon {
+      width:60px; height:60px; border-radius:14px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.5rem; margin-bottom:18px;
+    }
+
+    /* ── PORTFOLIO ── */
+    .portfolio-item { position:relative; border-radius:14px; overflow:hidden; cursor:pointer; }
+    .portfolio-item img { width:100%; height:220px; object-fit:cover; transition:transform .4s; }
+    .portfolio-item:hover img { transform:scale(1.06); }
+    .portfolio-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top,rgba(15,23,42,.85) 0%,transparent 60%);
+      opacity:0; transition:opacity .3s;
+      display:flex; align-items:flex-end; padding:20px;
+    }
+    .portfolio-item:hover .portfolio-overlay { opacity:1; }
+
+    /* ── STAT ── */
+    .stat-card {
+      background:linear-gradient(135deg,#1e40af 0%,#3b82f6 100%);
+      border-radius:16px; padding:36px 24px; color:white; text-align:center;
+    }
+    .stat-card .number { font-size:2.8rem; font-weight:800; line-height:1; }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial-card {
+      background:#fff; border-radius:16px; padding:28px;
+      border:1px solid #e2e8f0; height:100%;
+      transition:box-shadow .25s;
+    }
+    .testimonial-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+    .avatar { width:48px; height:48px; border-radius:50%; object-fit:cover; }
+
+    /* ── PRICING ── */
+    .pricing-card {
+      border-radius:16px; padding:36px 28px;
+      border:2px solid #e2e8f0; height:100%; background:#fff;
+      transition:border-color .25s, box-shadow .25s;
+    }
+    .pricing-card.popular {
+      border-color:#3b82f6;
+      box-shadow:0 12px 40px rgba(59,130,246,.15);
+    }
+    .pricing-card .price { font-size:2.5rem; font-weight:800; color:#0f172a; }
+    .pricing-check { color:#22c55e; }
+    .pricing-x     { color:#94a3b8; }
+
+    /* ── CONTACT ── */
+    .contact-input {
+      border:1.5px solid #e2e8f0; border-radius:10px;
+      padding:12px 16px; width:100%; font-size:.9rem;
+      transition:border-color .2s, box-shadow .2s; outline:none;
+    }
+    .contact-input:focus {
+      border-color:#3b82f6;
+      box-shadow:0 0 0 3px rgba(59,130,246,.15);
+    }
+
+    /* ── FOOTER ── */
+    footer { background:#0f172a; color:#94a3b8; }
+    footer a { color:#94a3b8; text-decoration:none; transition:color .2s; }
+    footer a:hover { color:#60a5fa; }
+
+    /* ── BACK TO TOP ── */
+    #backToTop {
+      position:fixed; bottom:28px; right:28px;
+      width:44px; height:44px; border-radius:50%;
+      display:none; align-items:center; justify-content:center;
+      z-index:9999;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top px-4 py-3" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4 text-white" href="#">
+      <i class="bi bi-layers-fill text-primary me-2"></i>TechSpace
+    </a>
+    <button class="navbar-toggler border-0" type="button"
+      data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-lg-2 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#services">Layanan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pricing">Harga</a></li>
+        <li class="nav-item"><a class="nav-link" href="#team">Tim</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonial">Ulasan</a></li>
+        <li class="nav-item ms-lg-2">
+          <a class="btn btn-primary px-4 rounded-pill" href="#contact">Hubungi Kami</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+  <div class="container py-5">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <span class="badge bg-primary bg-opacity-25 text-primary-emphasis px-3 py-2 rounded-pill mb-3 fs-6">
+          🚀 #1 Digital Agency Indonesia
+        </span>
+        <h1 class="display-4 fw-bold text-white lh-sm mb-4">
+          Wujudkan Ide Digital <span>Anda</span><br>Bersama Kami
+        </h1>
+        <p class="text-light opacity-75 fs-5 mb-4">
+          Kami membantu bisnis Anda tumbuh lewat solusi teknologi terbaik —
+          mulai dari desain UI/UX, pengembangan web, hingga aplikasi mobile.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#services" class="btn btn-primary btn-lg px-5 rounded-pill">
+            Lihat Layanan <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+          <a href="#portfolio" class="btn btn-outline-light btn-lg px-5 rounded-pill">Portfolio Kami</a>
+        </div>
+        <div class="row row-cols-3 g-3 mt-4">
+          <div class="col text-white">
+            <div class="fs-4 fw-bold">250+</div>
+            <div class="opacity-60 small">Proyek Selesai</div>
+          </div>
+          <div class="col text-white">
+            <div class="fs-4 fw-bold">98%</div>
+            <div class="opacity-60 small">Kepuasan Klien</div>
+          </div>
+          <div class="col text-white">
+            <div class="fs-4 fw-bold">5 Thn</div>
+            <div class="opacity-60 small">Pengalaman</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <img src="https://picsum.photos/560/420?random=99" alt="Hero"
+          class="img-fluid rounded-4 shadow-lg" style="max-height:420px;object-fit:cover;"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LAYANAN
+     ============================================================ -->
+<section id="services" class="py-5 py-lg-6 bg-white">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <span class="section-badge">Layanan Kami</span>
+      <h2 class="display-6 fw-bold text-dark mb-3">Solusi Lengkap untuk Bisnis Anda</h2>
+      <p class="text-muted mx-auto" style="max-width:520px;">
+        Kami menyediakan berbagai layanan teknologi digital untuk mendukung
+        perkembangan bisnis dari skala kecil hingga enterprise.
+      </p>
+    </div>
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-palette2"></i></div>
+          <h5 class="fw-bold mb-2">UI/UX Design</h5>
+          <p class="text-muted small mb-3">Desain antarmuka intuitif dan menarik menggunakan prinsip UX modern.</p>
+          <a href="#" class="text-primary small fw-semibold text-decoration-none">Pelajari Lebih <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon bg-success bg-opacity-10 text-success"><i class="bi bi-code-slash"></i></div>
+          <h5 class="fw-bold mb-2">Web Development</h5>
+          <p class="text-muted small mb-3">Pengembangan website responsif dan SEO-friendly dengan teknologi terkini.</p>
+          <a href="#" class="text-success small fw-semibold text-decoration-none">Pelajari Lebih <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-phone"></i></div>
+          <h5 class="fw-bold mb-2">Mobile App</h5>
+          <p class="text-muted small mb-3">Aplikasi mobile cross-platform Android &amp; iOS menggunakan Flutter.</p>
+          <a href="#" class="text-warning small fw-semibold text-decoration-none">Pelajari Lebih <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-bar-chart-line"></i></div>
+          <h5 class="fw-bold mb-2">Digital Marketing</h5>
+          <p class="text-muted small mb-3">Strategi pemasaran digital — SEO, SEM, sosial media, email marketing.</p>
+          <a href="#" class="text-danger small fw-semibold text-decoration-none">Pelajari Lebih <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon bg-info bg-opacity-10 text-info"><i class="bi bi-cloud-upload"></i></div>
+          <h5 class="fw-bold mb-2">Cloud &amp; DevOps</h5>
+          <p class="text-muted small mb-3">Migrasi cloud, CI/CD pipeline, Docker &amp; Kubernetes untuk infrastruktur modern.</p>
+          <a href="#" class="text-info small fw-semibold text-decoration-none">Pelajari Lebih <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon" style="background:#f3e8ff;color:#7c3aed;"><i class="bi bi-robot"></i></div>
+          <h5 class="fw-bold mb-2">AI &amp; Automasi</h5>
+          <p class="text-muted small mb-3">Implementasi AI dan otomasi proses bisnis untuk meningkatkan efisiensi.</p>
+          <a href="#" class="fw-semibold small text-decoration-none" style="color:#7c3aed;">Pelajari Lebih <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATISTIK
+     ============================================================ -->
+<section class="py-5 bg-light">
+  <div class="container py-3">
+    <div class="row g-4">
+      <div class="col-6 col-md-3"><div class="stat-card"><div class="number">250<span style="color:#93c5fd;">+</span></div><div class="mt-2 opacity-75 small">Proyek Selesai</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card"><div class="number">120<span style="color:#93c5fd;">+</span></div><div class="mt-2 opacity-75 small">Klien Aktif</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card"><div class="number">15<span style="color:#93c5fd;">+</span></div><div class="mt-2 opacity-75 small">Penghargaan</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card"><div class="number">5<span style="color:#93c5fd;">th</span></div><div class="mt-2 opacity-75 small">Pengalaman</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PORTFOLIO
+     ============================================================ -->
+<section id="portfolio" class="py-5 py-lg-6 bg-white">
+  <div class="container py-4">
+    <div class="text-center mb-4">
+      <span class="section-badge">Portfolio</span>
+      <h2 class="display-6 fw-bold text-dark mb-3">Karya Terbaik Kami</h2>
+      <p class="text-muted mx-auto" style="max-width:500px;">Beberapa proyek yang telah kami selesaikan dengan hasil terbaik.</p>
+    </div>
+    <div class="d-flex justify-content-center gap-2 flex-wrap mb-4">
+      <button class="btn btn-primary rounded-pill px-4" onclick="filterPortfolio(this,'semua')">Semua</button>
+      <button class="btn btn-outline-secondary rounded-pill px-4" onclick="filterPortfolio(this,'web')">Web</button>
+      <button class="btn btn-outline-secondary rounded-pill px-4" onclick="filterPortfolio(this,'mobile')">Mobile</button>
+      <button class="btn btn-outline-secondary rounded-pill px-4" onclick="filterPortfolio(this,'design')">Design</button>
+    </div>
+    <div class="row g-4" id="portfolioGrid">
+      <div class="col-12 col-md-6 col-lg-4 portfolio-col" data-cat="web">
+        <div class="portfolio-item">
+          <img src="https://picsum.photos/600/400?random=11" alt="E-Commerce"/>
+          <div class="portfolio-overlay"><div><span class="badge bg-primary mb-1">Web</span><div class="text-white fw-bold">E-Commerce Platform</div><div class="text-white opacity-75 small">Toko online 50k+ produk</div></div></div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4 portfolio-col" data-cat="mobile">
+        <div class="portfolio-item">
+          <img src="https://picsum.photos/600/400?random=22" alt="HealthTrack"/>
+          <div class="portfolio-overlay"><div><span class="badge bg-warning text-dark mb-1">Mobile</span><div class="text-white fw-bold">HealthTrack App</div><div class="text-white opacity-75 small">100k+ pengguna aktif</div></div></div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4 portfolio-col" data-cat="design">
+        <div class="portfolio-item">
+          <img src="https://picsum.photos/600/400?random=33" alt="FinTech"/>
+          <div class="portfolio-overlay"><div><span class="badge bg-success mb-1">Design</span><div class="text-white fw-bold">FinTech Dashboard</div><div class="text-white opacity-75 small">Dashboard analitik keuangan</div></div></div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4 portfolio-col" data-cat="web">
+        <div class="portfolio-item">
+          <img src="https://picsum.photos/600/400?random=44" alt="Learning"/>
+          <div class="portfolio-overlay"><div><span class="badge bg-primary mb-1">Web</span><div class="text-white fw-bold">SaaS Learning Portal</div><div class="text-white opacity-75 small">Platform edukasi online</div></div></div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4 portfolio-col" data-cat="mobile">
+        <div class="portfolio-item">
+          <img src="https://picsum.photos/600/400?random=55" alt="FoodDeliver"/>
+          <div class="portfolio-overlay"><div><span class="badge bg-warning text-dark mb-1">Mobile</span><div class="text-white fw-bold">FoodDeliver App</div><div class="text-white opacity-75 small">Pesan makanan online</div></div></div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4 portfolio-col" data-cat="design">
+        <div class="portfolio-item">
+          <img src="https://picsum.photos/600/400?random=66" alt="Brand"/>
+          <div class="portfolio-overlay"><div><span class="badge bg-success mb-1">Design</span><div class="text-white fw-bold">Brand Identity Kit</div><div class="text-white opacity-75 small">Visual branding perusahaan</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING
+     ============================================================ -->
+<section id="pricing" class="py-5 py-lg-6 bg-light">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <span class="section-badge">Harga</span>
+      <h2 class="display-6 fw-bold text-dark mb-3">Paket yang Terjangkau</h2>
+      <p class="text-muted mx-auto" style="max-width:500px;">Pilih paket yang sesuai kebutuhan bisnis Anda. Semua paket sudah termasuk support.</p>
+    </div>
+    <div class="row g-4 align-items-center justify-content-center">
+      <!-- Starter -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="pricing-card">
+          <p class="text-muted small fw-semibold text-uppercase mb-2">Starter</p>
+          <div class="price">Rp 2 Jt<span class="text-muted fs-5 fw-normal">/bln</span></div>
+          <p class="text-muted small mt-2 mb-4">Cocok untuk UMKM dan personal brand.</p>
+          <hr/>
+          <ul class="list-unstyled small mb-4 d-flex flex-column gap-2">
+            <li><i class="bi bi-check-lg pricing-check me-2"></i>Landing Page 1 Halaman</li>
+            <li><i class="bi bi-check-lg pricing-check me-2"></i>Desain Responsif</li>
+            <li><i class="bi bi-check-lg pricing-check me-2"></i>Hosting 1 Tahun</li>
+            <li class="text-muted"><i class="bi bi-x pricing-x me-2"></i>Custom Domain</li>
+            <li class="text-muted"><i class="bi bi-x pricing-x me-2"></i>SEO Optimization</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline-primary w-100 rounded-pill">Pilih Paket</a>
+        </div>
+      </div>
+      <!-- Pro -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="pricing-card popular">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <p class="text-primary small fw-semibold text-uppercase mb-0">Professional</p>
+            <span class="badge bg-primary rounded-pill">Populer</span>
+          </div>
+          <div class="price text-primary">Rp 5 Jt<span class="text-muted fs-5 fw-normal">/bln</span></div>
+          <p class="text-muted small mt-2 mb-4">Ideal untuk bisnis berkembang.</p>
+          <hr/>
+          <ul class="list-unstyled small mb-4 d-flex flex-column gap-2">
+            <li><i class="bi bi-check-lg pricing-check me-2"></i>Website hingga 10 Halaman</li>
+            <li><i class="bi bi-check-lg pricing-check me-2"></i>Desain Responsif</li>
+            <li><i class="bi bi-check-lg pricing-check me-2"></i>Hosting + SSL Gratis</li>
+            <li><i class="bi bi-check-lg pricing-check me-2"></i>Custom Domain</li>
+            <li><i class="bi bi-check-lg pricing-check me-2"></i>SEO Optimization</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary w-100 rounded-pill">Pilih Paket</a>
+        </div>
+      </div>
+      <!-- Enterprise -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="pricing-card">
+          <p class="text-muted small fw-semibold text-uppercase mb-2">Enterprise</p>
+          <div class="price">Custom</div>
+          <p class="text-muted small mt-2 mb-4">Solusi khusus untuk perusahaan besar.</p>
+          <hr/>
+          <ul class="list-unstyled small mb-4 d-flex flex-column gap-2">
+            <li><i class="bi bi-check-lg pricing-check me-2"></i>Halaman Tidak Terbatas</li>
+            <li><i class="bi bi-check-lg pricing-check me-2"></i>Custom Fitur &amp; Integrasi</li>
+            <li><i class="bi bi-check-lg pricing-check me-2"></i>Dedicated Server</li>
+            <li><i class="bi bi-check-lg pricing-check me-2"></i>24/7 Priority Support</li>
+            <li><i class="bi bi-check-lg pricing-check me-2"></i>SLA Terjamin</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline-dark w-100 rounded-pill">Hubungi Sales</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TIM
+     ============================================================ -->
+<section id="team" class="py-5 py-lg-6 bg-white">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <span class="section-badge">Tim Kami</span>
+      <h2 class="display-6 fw-bold text-dark mb-3">Orang-orang di Balik TechSpace</h2>
+      <p class="text-muted mx-auto" style="max-width:500px;">
+        Tim kami terdiri dari para profesional berpengalaman di bidangnya masing-masing.
+      </p>
+    </div>
+    <div class="row g-4">
+      <div class="col-12 col-sm-6 col-lg-3 text-center">
+        <img src="https://picsum.photos/200/200?random=101" alt="CEO" class="rounded-circle mb-3 shadow" width="100" height="100" style="object-fit:cover;"/>
+        <h6 class="fw-bold mb-0">Ahmad Fauzan</h6>
+        <p class="text-muted small mb-2">CEO &amp; Co-Founder</p>
+        <div class="d-flex justify-content-center gap-2">
+          <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle p-1 lh-1"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle p-1 lh-1"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3 text-center">
+        <img src="https://picsum.photos/200/200?random=102" alt="CTO" class="rounded-circle mb-3 shadow" width="100" height="100" style="object-fit:cover;"/>
+        <h6 class="fw-bold mb-0">Rizki Pratama</h6>
+        <p class="text-muted small mb-2">CTO &amp; Lead Developer</p>
+        <div class="d-flex justify-content-center gap-2">
+          <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle p-1 lh-1"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle p-1 lh-1"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3 text-center">
+        <img src="https://picsum.photos/200/200?random=103" alt="Designer" class="rounded-circle mb-3 shadow" width="100" height="100" style="object-fit:cover;"/>
+        <h6 class="fw-bold mb-0">Sari Indah</h6>
+        <p class="text-muted small mb-2">Head of Design</p>
+        <div class="d-flex justify-content-center gap-2">
+          <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle p-1 lh-1"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle p-1 lh-1"><i class="bi bi-dribbble"></i></a>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3 text-center">
+        <img src="https://picsum.photos/200/200?random=104" alt="Marketing" class="rounded-circle mb-3 shadow" width="100" height="100" style="object-fit:cover;"/>
+        <h6 class="fw-bold mb-0">Dewi Kurnia</h6>
+        <p class="text-muted small mb-2">Marketing Director</p>
+        <div class="d-flex justify-content-center gap-2">
+          <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle p-1 lh-1"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle p-1 lh-1"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIAL
+     ============================================================ -->
+<section id="testimonial" class="py-5 py-lg-6 bg-light">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <span class="section-badge">Ulasan</span>
+      <h2 class="display-6 fw-bold text-dark mb-3">Apa Kata Klien Kami?</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-12 col-md-4">
+        <div class="testimonial-card">
+          <div class="d-flex mb-3">
+            <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+            <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+            <i class="bi bi-star-fill text-warning"></i>
+          </div>
+          <p class="text-muted small mb-4">"TechSpace benar-benar mengubah wajah bisnis online kami. Website yang mereka buat sangat responsif dan profesional. Penjualan meningkat 3x lipat!"</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://picsum.photos/100/100?random=201" alt="klien" class="avatar"/>
+            <div><div class="fw-bold small">Budi Hartono</div><div class="text-muted" style="font-size:.78rem;">CEO, BudiBatik.id</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="testimonial-card">
+          <div class="d-flex mb-3">
+            <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+            <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+            <i class="bi bi-star-half text-warning"></i>
+          </div>
+          <p class="text-muted small mb-4">"Tim yang sangat profesional dan responsif. Aplikasi mobile yang dikerjakan selesai tepat waktu dan kualitasnya melebihi ekspektasi kami."</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://picsum.photos/100/100?random=202" alt="klien" class="avatar"/>
+            <div><div class="fw-bold small">Maya Putri</div><div class="text-muted" style="font-size:.78rem;">Founder, HealthKita</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="testimonial-card">
+          <div class="d-flex mb-3">
+            <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+            <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+            <i class="bi bi-star-fill text-warning"></i>
+          </div>
+          <p class="text-muted small mb-4">"Layanan cloud dan DevOps dari TechSpace membantu infrastruktur kami menjadi jauh lebih stabil. Sangat direkomendasikan untuk startup!"</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://picsum.photos/100/100?random=203" alt="klien" class="avatar"/>
+            <div><div class="fw-bold small">Dian Nugraha</div><div class="text-muted" style="font-size:.78rem;">CTO, StartupKu</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section class="py-5 py-lg-6 bg-white">
+  <div class="container py-4">
+    <div class="row align-items-start g-5">
+      <div class="col-12 col-lg-5">
+        <span class="section-badge">FAQ</span>
+        <h2 class="display-6 fw-bold text-dark mb-3 mt-2">Pertanyaan yang Sering Diajukan</h2>
+        <p class="text-muted">Tidak menemukan jawaban? Hubungi tim support kami yang siap membantu 24/7.</p>
+        <a href="#contact" class="btn btn-primary mt-3 rounded-pill px-4">
+          <i class="bi bi-chat-dots me-2"></i>Tanya Langsung
+        </a>
+      </div>
+      <div class="col-12 col-lg-7">
+        <div class="accordion accordion-flush" id="faqAccordion">
+          <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
+            <h2 class="accordion-header">
+              <button class="accordion-button fw-semibold" type="button"
+                data-bs-toggle="collapse" data-bs-target="#faq1">
+                Berapa lama waktu pengerjaan website?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-muted small">Landing page sederhana 3–5 hari kerja, website kompleks 2–6 minggu tergantung fitur.</div>
+            </div>
+          </div>
+          <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed fw-semibold" type="button"
+                data-bs-toggle="collapse" data-bs-target="#faq2">
+                Apakah ada garansi setelah proyek selesai?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-muted small">Ya! Garansi bug-fix gratis 3 bulan. Tersedia juga paket maintenance bulanan.</div>
+            </div>
+          </div>
+          <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed fw-semibold" type="button"
+                data-bs-toggle="collapse" data-bs-target="#faq3">
+                Teknologi apa yang digunakan?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-muted small">React/Next.js, Node.js/Laravel, PostgreSQL/MongoDB, Flutter, dan React Native.</div>
+            </div>
+          </div>
+          <div class="accordion-item border rounded-3 overflow-hidden">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed fw-semibold" type="button"
+                data-bs-toggle="collapse" data-bs-target="#faq4">
+                Bagaimana sistem pembayarannya?
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-muted small">50% DP di awal, 50% setelah proyek selesai. Transfer bank dan e-wallet diterima.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     KONTAK
+     ============================================================ -->
+<section id="contact" class="py-5 py-lg-6 bg-light">
+  <div class="container py-4">
+    <div class="row g-5 align-items-start">
+      <div class="col-12 col-lg-5">
+        <span class="section-badge">Kontak</span>
+        <h2 class="display-6 fw-bold text-dark mb-3 mt-2">Siap Memulai Proyek?</h2>
+        <p class="text-muted mb-4">Ceritakan kebutuhan Anda dan tim kami akan menghubungi dalam 1×24 jam.</p>
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="rounded-3 bg-primary bg-opacity-10 text-primary p-3"><i class="bi bi-geo-alt-fill fs-5"></i></div>
+            <div><div class="fw-semibold small">Alamat</div><div class="text-muted small">Jl. Teknologi No. 123, Jakarta Selatan 12560</div></div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div class="rounded-3 bg-success bg-opacity-10 text-success p-3"><i class="bi bi-telephone-fill fs-5"></i></div>
+            <div><div class="fw-semibold small">Telepon</div><div class="text-muted small">+62 812-3456-7890</div></div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div class="rounded-3 bg-warning bg-opacity-10 text-warning p-3"><i class="bi bi-envelope-fill fs-5"></i></div>
+            <div><div class="fw-semibold small">Email</div><div class="text-muted small">hello@techspace.id</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-7">
+        <div class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+          <h5 class="fw-bold mb-4">Kirim Pesan</h5>
+          <form>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small">Nama Lengkap</label>
+                <input type="text" class="contact-input" placeholder="Nama Anda"/>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small">Email</label>
+                <input type="email" class="contact-input" placeholder="email@anda.com"/>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold small">Nomor Telepon</label>
+                <input type="tel" class="contact-input" placeholder="+62 ..."/>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold small">Layanan yang Diminati</label>
+                <select class="contact-input">
+                  <option value="">Pilih layanan...</option>
+                  <option>UI/UX Design</option>
+                  <option>Web Development</option>
+                  <option>Mobile App</option>
+                  <option>Digital Marketing</option>
+                  <option>Cloud &amp; DevOps</option>
+                  <option>Lainnya</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold small">Pesan</label>
+                <textarea class="contact-input" rows="4" placeholder="Ceritakan kebutuhan proyek Anda..."></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill">
+                  <i class="bi bi-send me-2"></i>Kirim Pesan
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="py-5">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-md-4">
+        <h5 class="text-white fw-bold mb-3"><i class="bi bi-layers-fill text-primary me-2"></i>TechSpace</h5>
+        <p class="small opacity-75 mb-3">Digital agency terpercaya yang membantu bisnis Anda berkembang di era digital.</p>
+        <div class="d-flex gap-2">
+          <a href="#" class="btn btn-sm btn-outline-secondary"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-secondary"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-secondary"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-secondary"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="text-white fw-semibold mb-3">Layanan</h6>
+        <ul class="list-unstyled small d-flex flex-column gap-1">
+          <li><a href="#">UI/UX Design</a></li>
+          <li><a href="#">Web Dev</a></li>
+          <li><a href="#">Mobile App</a></li>
+          <li><a href="#">Marketing</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="text-white fw-semibold mb-3">Perusahaan</h6>
+        <ul class="list-unstyled small d-flex flex-column gap-1">
+          <li><a href="#">Tentang Kami</a></li>
+          <li><a href="#">Tim</a></li>
+          <li><a href="#">Karir</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="col-12 col-md-4">
+        <h6 class="text-white fw-semibold mb-3">Newsletter</h6>
+        <p class="small opacity-75 mb-3">Dapatkan tips teknologi langsung di inbox Anda.</p>
+        <div class="input-group">
+          <input type="email" class="form-control bg-white bg-opacity-10 border-0 text-white"
+            placeholder="Email Anda..." style="outline:none;box-shadow:none;"/>
+          <button class="btn btn-primary px-3"><i class="bi bi-send"></i></button>
+        </div>
+      </div>
+    </div>
+    <hr class="border-secondary opacity-25"/>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <p class="small mb-0">© 2026 TechSpace. Semua hak dilindungi.</p>
+      <div class="d-flex gap-3 small">
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat &amp; Ketentuan</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="backToTop" class="btn btn-primary shadow" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Navbar scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Back to Top
+  const btt = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    btt.style.display = window.scrollY > 400 ? 'flex' : 'none';
+  });
+
+  // Portfolio filter
+  function filterPortfolio(el, cat) {
+    document.querySelectorAll('[onclick^="filterPortfolio"]').forEach(b => {
+      b.classList.remove('btn-primary'); b.classList.add('btn-outline-secondary');
+    });
+    el.classList.remove('btn-outline-secondary'); el.classList.add('btn-primary');
+    document.querySelectorAll('.portfolio-col').forEach(col => {
+      col.style.display = (cat === 'semua' || col.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id'); });
+    navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+  });
+</script>
+
+</body>
+</html>
